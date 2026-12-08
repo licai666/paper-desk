@@ -12,34 +12,23 @@
   <img src="https://img.shields.io/badge/tests-12%20passing-brightgreen" alt="Tests: 12 passing">
 </p>
 
-**Paper Desk is a practice trading desk for US options. It can record paper trades. It cannot place a real order.**
+## What this is
 
-It is the public skeleton of a larger paper-trading system. That system runs in private and has more parts. See "How this maps to the real system" below. This repo keeps only the core stretch: a strategy suggests a trade, checks pass, the trade enters a paper book.
+This is a public demo of an auto-trading system for US stock options. The real system runs in private. It only uses a practice account with fake money. It never places real orders. It reads prices and trade signals. It follows its strategies. Then it opens a trade or skips. Before each trade, it runs safety checks. It writes down every trade. The next day, it checks its notes against the broker's notes. The code here shows only a small part. It uses fake data and a toy strategy.
 
-A suggestion is not an order. Two checkers must both say yes first. Only then is the trade written into the book, one time only. Later quotes show the paper profit or loss.
-
-There is no broker connection. There is no live data feed. The demo runs offline, on a small file of made-up quotes.
-
-![The Paper Desk web page](assets/screenshot.png)
-
-## The demo's flow
-
-This is the flow of the demo program in this repo. It is a short version, not the whole real system:
+## How the real system works
 
 ```mermaid
 flowchart LR
-    A["1. A quote comes in<br/>from a small made-up sample file"] --> B["2. A strategy suggests a trade<br/>a suggestion is not an order"]
-    B --> C{"3. Checker A<br/>is the data complete?"}
-    C -->|No| X["Nothing is recorded"]
-    C -->|Yes| D{"4. Checker B<br/>is the worst loss clear?"}
-    D -->|No| X
-    D -->|Yes| E["5. The trade is written<br/>to the paper book, once"]
-    E --> F["6. A later quote arrives<br/>paper profit or loss is marked"]
+    A["1. Get data<br/>option prices, GEX map, odd trades, signals from Discord"] --> B["2. Decide by strategy<br/>open a practice trade, or skip and say why"]
+    B --> C["3. Safety checks<br/>check the data, the prices, the worst loss; then send the order"]
+    C --> D["4. Log and reconcile<br/>log each trade; next day, check with the broker; stop if wrong"]
+    D --> E["5. Review<br/>keep the strategies that work; drop the rest"]
 ```
 
-The idea is simple: no single program can act alone. Every step can stop the trade. A missing price is never guessed.
+## What the code in this repo is
 
-## Run the demo
+The code demos one small stretch in the middle: a trade is proposed, it passes safety checks, it goes into the book, and a later quote shows the profit or loss.
 
 You need Python 3.11 or newer. There are no packages to install.
 
@@ -67,25 +56,25 @@ Live routing is off. No account figure is computed.
 What just happened, in plain words:
 
 1. The sample file holds two made-up quotes for one fake call option. Bid 1.20, ask 1.35. Fifteen minutes later: bid 1.10, ask 1.25.
-2. One sample strategy proposes a trade: buy the call. Its worst loss is the price paid, 1.35. The second strategy abstains, as it always does.
-3. Checker A confirms the data is complete. Checker B confirms the worst loss is a clear number. The risk gate passes.
-4. The trade is written to the paper book once, at 1.35.
+2. One toy strategy proposes a trade: buy the call. Its worst loss is the price paid, 1.35. The second strategy abstains, as it always does.
+3. Two checks run. One checks the data is complete. One checks the worst loss is a clear number. Then a final risk gate. All pass.
+4. The trade is written to the book once, at 1.35.
 5. The second quote marks it at 1.10. On paper, the trade is down. Nothing real was bought.
 
-Run the tests with `python -m pytest`. There are 12. They check the safety rules, not just the happy path: a missing price, old data, a checker saying no, and the same trade sent twice.
+Run the tests with `python -m pytest`. There are 12. They check more than the happy path: a missing price, old data, a failed check, and the same trade sent twice.
 
-There is also a static web page in `web/index.html`. Open it in a browser. It shows the same desk as a page.
+There is also a static web page in `web/index.html`. Open it in a browser. It shows this demo as a page.
 
 ## The code, file by file
 
 | File | What it does |
 | --- | --- |
 | `paper_desk/ingest.py` | Reads quotes. Rejects any quote with a missing field. |
-| `paper_desk/proposals.py` | The two sample strategies. One proposes, one abstains. |
-| `paper_desk/arms.py` | Checker A and Checker B. |
+| `paper_desk/proposals.py` | The two toy strategies. One proposes, one abstains. |
+| `paper_desk/arms.py` | The two checks: one for complete data, one for a clear worst loss. |
 | `paper_desk/risk.py` | The last gate before a trade is written. Any failed check means no. |
-| `paper_desk/writer.py` | Writes an approved trade. It refuses to write the same trade twice. |
-| `paper_desk/ledger.py` | The paper book. Every event is kept, with its reason. |
+| `paper_desk/writer.py` | Writes an approved trade to the book. It refuses to write the same trade twice. |
+| `paper_desk/ledger.py` | The book. Every event is kept, with its reason. |
 | `paper_desk/accounting.py` | Paper profit and loss. A trade with no later quote stays unmarked. |
 | `paper_desk/flow_data.py` | Loads the made-up sample file. Checks that it is labeled synthetic. |
 | `paper_desk/demo.py` | Runs the demo above and prints the report. |
@@ -94,33 +83,18 @@ There is also a static web page in `web/index.html`. Open it in a browser. It sh
 
 ## The safety rules
 
-- **Paper only.** Every trade here is a paper trade. The code has no way to reach a broker.
+- **Paper only.** Every trade here is a paper trade. The code has no way to reach a real account.
 - **When in doubt, stop.** Missing data, old data, or a failed check means nothing is recorded.
 - **No invented prices.** If a quote has no price, the desk does not make one up.
 - **Write once.** The same trade cannot enter the book twice.
 
-## How this maps to the real system
+## How the demo differs from the real system
 
-First, how one trade moves through the real system. This is the shape only, no strategy details:
-
-Market data, gamma exposure (GEX) heatmaps and outside signals are collected first. They are stored as snapshots, unchanged, each with its time. Four AI judges read the snapshots on their own. Each one checks how fresh every field is. Old data may not be used as if it were fresh. A judge ends with one of two outputs: a plan with trigger conditions, or a clear note that says "no update this round". When a plan triggers, the execution step asks for a fresh quote first. Then it sends the order to the paper account and waits for the fill receipt. A separate step watches open positions: take profit, stop loss, expiry. Every state change goes into the ledger as its own line. Old lines are never overwritten. The next day, the ledger is checked line by line against the broker's paper account records. If they do not match, the system stops and opens no new trades. A daily report goes out that night. Review results feed the strategy life cycle: a new strategy is tested on paper first, it may trade only after it passes, and it is retired when it runs badly.
-
-The mapping:
-
-| In this demo | In the real system |
-| --- | --- |
-| `ingest` reads a sample file | Collection: raw data from three sources (market data, broker API, signal tools) stored as snapshots |
-| A sample strategy proposes | The judgment step: four AI judges plus a library of approved strategy versions; output is a conditional plan or an explicit no-update |
-| Checker A, Checker B, the risk gate | Freshness checks inside judgment, plus several gates before execution (the demo shrinks these into three small checks) |
-| The writer writes once | Execution: fresh quote, order sent, fill receipt awaited; one single order entry point, no duplicate orders |
-| A later quote marks the profit or loss | Part of the ledger step (the real system also reconciles against broker records the next day) |
-| (not in the demo) | Position management, next-day reconciliation, the daily report, review and evolution, strategy testing / promotion / retirement |
-
-So this demo stands for one short stretch in the middle of the real system. Do not take it for the whole picture.
+- **Data**: the demo uses fake data. The real system uses real prices and real signals.
+- **Strategies**: the demo uses a toy strategy. The real strategies are not public.
+- **Steps**: the demo is one small stretch in the middle. The real system also watches open positions and sends a daily report. The demo does not.
 
 ## What is not in this repo
-
-This repo is a skeleton. The strategies are toys and the data is fake. These parts stay private, on purpose:
 
 - the real trading strategies and their settings;
 - any live market data feed;

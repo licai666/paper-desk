@@ -29,7 +29,7 @@
         <p class="kicker">Demo with sample data</p>
         <h1>Paper Desk</h1>
         <p class="tagline">A small practice trading desk for US options.</p>
-        <p class="lead">Strategies suggest a trade. Two checkers must both agree, and only then is the trade written into a paper record. There is no connection to a broker, and a missing price is never made up.</p>
+        <p class="lead">Sample strategies suggest a trade. It is written into a paper record only after safety checks pass. There is no connection to a broker, and a missing price is never made up.</p>
       </section>
 
       <section aria-labelledby="pipeline-title">
@@ -47,8 +47,8 @@
           </li>
           <li>
             <span>03</span>
-            <h3>Two checkers approve</h3>
-            <p>Arm A and Arm B each check the suggestion. Both must say yes.</p>
+            <h3>Safety checks</h3>
+            <p>Two checks run on every suggestion: is the data complete, and is the worst loss clear. Both must pass.</p>
           </li>
           <li>
             <span>04</span>
@@ -79,8 +79,8 @@
             <p>The data source this desk is built around: a third-party dealer-GEX / unusual-flow API. This demo does not call it.</p>
           </li>
           <li>
-            <h3>Two checkers</h3>
-            <p>Arm A and Arm B must both say yes. If one says no, nothing is recorded.</p>
+            <h3>Two checks</h3>
+            <p>Both checks must pass. If one fails, nothing is recorded.</p>
           </li>
           <li>
             <h3>Several strategies</h3>
