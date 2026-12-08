@@ -1,4 +1,4 @@
-"""Fail-closed gates. The default is reject."""
+"""Yes/no checks before a trade is recorded. Anything missing or failing means no."""
 
 from __future__ import annotations
 

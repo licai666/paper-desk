@@ -1,4 +1,4 @@
-"""The only writer of a paper fill. One proposal id, one fill."""
+"""The one recorder of paper trades. Each suggestion is recorded once."""
 
 from __future__ import annotations
 

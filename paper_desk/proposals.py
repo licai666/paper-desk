@@ -1,4 +1,4 @@
-"""Sample strategy families. A proposal is not an order."""
+"""Sample strategies. A suggestion is not an order."""
 
 from __future__ import annotations
 

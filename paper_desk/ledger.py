@@ -1,4 +1,4 @@
-"""Append-only paper ledger."""
+"""The paper book. New lines are added; earlier lines are not changed."""
 
 from __future__ import annotations
 

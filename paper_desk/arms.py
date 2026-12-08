@@ -1,4 +1,4 @@
-"""Arm A and Arm B. Demo checks are local and deterministic."""
+"""Arm A and Arm B, the two checkers. Both must say yes."""
 
 from __future__ import annotations
 

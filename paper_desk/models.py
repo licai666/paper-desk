@@ -1,4 +1,4 @@
-"""Shared records for the paper pipeline."""
+"""Shared records passed from step to step."""
 
 from __future__ import annotations
 

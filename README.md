@@ -1,103 +1,81 @@
-# Paper Desk
+<p align="center">
+  <img src="assets/logo.svg" width="80" alt="Paper Desk logo">
+</p>
 
-Paper-only US options multi-family desk with fail-closed gates.
+<h1 align="center">Paper Desk</h1>
 
-Paper Desk is a small quant-dev portfolio project: a paper book for US options, with a single writer and gates that fail closed. Strategy families may propose. Risk may reject. Nothing in this repository submits a live order, and nothing here is a performance record.
+<p align="center"><b>English</b> | <a href="README.zh-CN.md">中文</a></p>
 
-Flow Data is the desk's name for a third-party dealer-GEX / unusual-flow API. The code in this repo does not call that API. Demo mode reads a local synthetic sample instead.
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT">
+  <img src="https://img.shields.io/badge/tests-12%20passing-brightgreen" alt="Tests: 12 passing">
+</p>
 
-## Architecture
+<p align="center"><b>A small practice trading desk for US options: strategies suggest a trade, two checkers must both agree, and only then is the trade written into a paper record.</b></p>
+
+Paper Desk is paper-only. It has no connection to a broker and never places a real order. The demo runs on a small sample file of made-up data, clearly labeled synthetic, and needs no network.
+
+## Screenshots
+
+**Web page** (`web/index.html`)
+
+![Paper Desk web page](assets/screenshot.png)
+
+**Demo in the terminal** (`python -m paper_desk`)
+
+![Demo output in the terminal](assets/terminal.png)
+
+## What it does
+
+- Reads option quotes from a small synthetic sample file.
+- Lets sample strategies suggest a trade. A suggestion is not an order.
+- Asks two checkers, Arm A and Arm B, to review each suggestion. Both must say yes.
+- Writes an approved trade into a paper record, once.
+- Compares the trade with a later quote to show a paper profit or loss.
+
+## How it works
+
+![Flow: data comes in, strategies suggest, two checkers approve, paper record, profit or loss](assets/flow.png)
 
 ```mermaid
-flowchart TD
-  feed[Flow Data adapter] --> ingest[Ingest]
-  ingest --> ledger[Ledger]
-  ledger --> families[Strategy families]
-  families --> proposals[Proposals]
-  proposals --> risk[Risk gates]
-  armA[Arm A] --> risk
-  armB[Arm B] --> risk
-  risk -->|accept| writer[Paper writer]
-  risk -->|reject| ledger
-  writer --> ledger
-  writer --> accounting[Accounting]
-  accounting --> ledger
+flowchart LR
+  A[1. Data comes in] --> B[2. Strategies suggest]
+  B --> C[3. Two checkers approve]
+  C --> D[4. Paper record]
+  D --> E[5. Profit or loss]
 ```
 
-1. **Ingest.** A snapshot is kept only when the quote and the feed readings are present. A gap stays a gap. The desk does not invent a price.
-2. **Ledger.** Snapshots, family actions, arm views, decisions, paper fills, and accounting entries are appended.
-3. **Proposals.** `debit_family` can suggest one defined-risk debit. `abstain_family` reviews and abstains. A proposal is not an order.
-4. **Arms.** Arm A and Arm B each accept or reject. Both accepts are required.
-5. **Risk.** Paper mode must be on, live mode must be off, the snapshot must be inside the freshness window, and the max loss must be defined. The default is reject.
-6. **Paper writer.** One writer records a proposal id once.
-7. **Accounting.** The fill stores the synthetic premium. A mark is copied from a later synthetic quote for the same contract. If there is no later quote, the fill stays unmarked.
+1. **Data comes in.** The demo reads quotes from `sample/synthetic_flow.json`. If a quote is missing, it is skipped, not filled in.
+2. **Strategies suggest.** Sample strategies look at the first quote and may suggest a trade.
+3. **Two checkers approve.** Arm A and Arm B each check the suggestion. If either one says no, or a check cannot run, nothing is recorded.
+4. **Paper record.** One recorder writes each approved trade into the paper book, and only once.
+5. **Profit or loss.** The trade is compared with a later quote for the same option. If there is no later quote, the trade stays unmarked.
 
-The longer note is [docs/architecture.md](docs/architecture.md). Names are locked in [BRAND.md](BRAND.md).
+More detail: [docs/architecture.md](docs/architecture.md).
 
-## Demo mode
+## Framework
 
-The bundled input is synthetic and labeled as such.
+| Folder / file | What it does |
+| --- | --- |
+| `paper_desk/` | The Python code: read data, suggest, check, record, compare |
+| `sample/` | The synthetic sample data used by the demo |
+| `web/` | A simple static page that explains the desk |
+| `tests/` | 12 tests that check the steps above |
+| `assets/` | Logo, flow chart and screenshots |
+| `docs/` | A short walkthrough and a checklist for keeping private data out |
 
-- File: `sample/synthetic_flow.json`
-- `dataset` is `synthetic`
-- Every snapshot `label` is `SYNTHETIC`
-- The contract root `SYN` and the quotes are made up
-- The file is not a live feed, not an account, and not a performance record
+Flow Data, the data source this desk is built around, is a third-party dealer-GEX / unusual-flow API. This repository does not call it; the demo reads the local synthetic file instead.
 
-Demo mode clocks the run at the entry snapshot, so the sample does not go stale, and it does not open a network connection. The earliest snapshot is the entry. A later snapshot for the same contract is used only as a mark.
+## How to run it
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 python -m paper_desk
-```
-
-You should see `Dataset: SYNTHETIC SAMPLE`, one paper fill, and a mark taken from the second synthetic quote. Passing any other path still requires that file to be labeled synthetic:
-
-```bash
-python -m paper_desk sample/synthetic_flow.json
-```
-
-## Tests
-
-The tests cover the synthetic sample, a missing ask, an unlabeled record, a non-synthetic file, a remote path, live mode, a stale snapshot, a missing arm, a missing max loss, a duplicate write, and an unmarked fill.
-
-```bash
 python -m pytest
 ```
 
-## Walls
-
-- **Paper only.** Fills are ledger events.
-- **Live off.** There is no broker session and no order router. Asking ingest to leave demo mode raises an error.
-- **Fail closed.** A missing field or a failed check means no paper fill.
-- **No invented prices.** Arms, families, and accounting do not supply a number the file did not contain.
-
-## Layout
-
-```text
-.
-├── BRAND.md
-├── LICENSE
-├── README.md
-├── assets/
-│   └── logo.svg
-├── docs/
-│   ├── architecture.md
-│   └── scrub-checklist.md
-├── paper_desk/
-├── pyproject.toml
-├── sample/
-│   └── synthetic_flow.json
-├── tests/
-│   └── test_pipeline.py
-└── web/
-    ├── index.html
-    └── styles.css
-```
-
-The static page is `web/index.html`. The check before copying anything in from a private tree is [docs/scrub-checklist.md](docs/scrub-checklist.md).
+You should see the output shown in the terminal picture above: one paper fill and one mark from a later synthetic quote.
 
 ## License
 
