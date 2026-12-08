@@ -14,15 +14,9 @@
 
 ## What this is
 
-Paper Desk is a **paper-only** desk for US stock options. Market data enters the strategy layer on one channel. **A, the rule strategy**, opens when its conditions fire. **B, the AI strategy**, decides on its own from prices and structure. Both paths go through **unified order entry** (same underlying: first arrival wins; the only path that writes Paper) into **position management**. **Rolling AI evolution** uses the snapshot from the decision moment and the outcome, including cases that never opened. After a person confirms and a shadow check passes, it writes back a new rule or tunes an existing one.
-
-The running Paper desk follows this closed loop and builds against it. Live is off. It does not connect to a real account.
-
-This repository open-sources a synthetic hard-check and Paper-ledger demo. Real strategies, market feeds, and broker wiring are not in this tree.
+Paper Desk is a paper-only desk for US stock options. Market data enters the strategy layer on one channel: rule strategy A opens when its conditions fire, and AI strategy B decides on its own from prices and structure. Both paths go through unified order entry (same underlying, first arrival wins; the only path that writes Paper) into position management. Rolling AI evolution uses the snapshot from the decision moment and the outcome, including cases that never opened, and after a person confirms and a shadow check passes, writes back a new rule or tunes an existing one. Live is off. It does not connect to a real account. This repository open-sources a synthetic demo of the hard checks and the ledger. Real strategies, market-data interfaces, and broker connections are not in the public tree.
 
 ## System architecture
-
-> This is the architecture the running Paper desk follows and builds against. This repository open-sources the synthetic hard-check and Paper-ledger demo from that loop.
 
 ```mermaid
 flowchart LR
@@ -42,7 +36,7 @@ flowchart LR
   <img src="assets/framework.png" width="420" alt="Paper Desk system architecture">
 </p>
 
-One channel: market data into the strategy layer, then unified order entry, position management, and rolling AI evolution. The dashed line is the strategy write-back (add · tune). It takes effect after a person confirms it and a shadow check passes.
+The figure above is the closed loop Paper Desk runs on and later work follows. The dashed line is the strategy write-back (add · tune).
 
 ## What the code in this repo is
 
