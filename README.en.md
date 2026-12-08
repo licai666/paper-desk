@@ -14,7 +14,7 @@
 
 ## What this is
 
-Paper Desk is a paper-only desk for US stock options. Market data enters the strategy layer on one channel: rule strategy A opens when its conditions fire, and AI strategy B decides on its own from prices and structure. Both paths go through unified order entry (same underlying, first arrival wins; the only path that writes Paper) into position management. Rolling AI evolution uses the snapshot from the decision moment and the outcome, including cases that never opened, and after a person confirms and a shadow check passes, writes back a new rule or tunes an existing one. Live is off. It does not connect to a real account. This repository open-sources a synthetic demo of the hard checks and the ledger. Real strategies, market-data interfaces, and broker connections are not in the public tree.
+Paper Desk is a paper-only desk for US stock options. Market data enters the strategy layer on one channel: rule strategy A opens when its conditions fire, and AI strategy B decides on its own from market data and structure. Both paths go through unified order entry (same underlying, first arrival wins; the only path that writes Paper) into position management. Rolling AI evolution uses the snapshot from the decision moment and the outcome, including cases that never opened, and after a person confirms and a shadow check passes, writes back a new rule or tunes an existing one. Live is off. It does not connect to a real account. This repository open-sources a synthetic demo of the hard checks and the ledger. Real strategies, market-data interfaces, and broker connections are not in the public tree.
 
 ## System architecture
 
@@ -24,7 +24,7 @@ flowchart LR
     subgraph SL["Strategy layer"]
       direction TB
       A["A Rule strategy<br/>open when conditions fire"]
-      B["B AI strategy<br/>decides from prices and structure"]
+      B["B AI strategy<br/>decides from market data and structure"]
     end
     SL --> U["Unified order entry<br/>same underlying, first arrival wins<br/>only path that writes Paper"]
     U --> P["Position management<br/>take-profit, stop, and rule close"]
