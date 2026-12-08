@@ -14,22 +14,39 @@
 
 ## What this is
 
-This system uses AI to make trading decisions for US stock options. Most trading programs follow fixed rules. They buy at one number and sell at another. This one is different. An AI reads the data and makes a plan. It must write down its reasons. But one AI is not enough. A second AI looks at the same data on its own. It cannot see the first AI's answer. The plan passes only if both agree. Then the program runs hard checks. If any check fails, no order goes out. It uses a practice account only. The money is fake. It never places real orders. The real system runs in private. This public repo holds only a small demo of the hard-check step, with fake data and a toy strategy.
+Paper Desk is a **paper-only** desk for US stock options. Market data enters the strategy layer on one channel. **A, the rule strategy**, opens when its conditions fire. **B, the AI strategy**, decides on its own from prices and structure. Both paths go through **unified order entry** (same underlying: first arrival wins; the only path that writes Paper) into **position management**. **Rolling AI evolution** uses the snapshot from the decision moment and the outcome, including cases that never opened. After a person confirms and a shadow check passes, it writes back a new rule or tunes an existing one.
 
-## How the real system works
+The running Paper desk follows this closed loop and builds against it. Live is off. It does not connect to a real account.
+
+This repository open-sources a synthetic hard-check and Paper-ledger demo. Real strategies, market feeds, and broker wiring are not in this tree.
+
+## System architecture
+
+> This is the architecture the running Paper desk follows and builds against. This repository open-sources the synthetic hard-check and Paper-ledger demo from that loop.
 
 ```mermaid
 flowchart LR
-    A["1. Get data<br/>option prices, GEX maps, unusual trades, Discord signals"] --> B["2. An AI decides<br/>it reads the data and charts, makes a plan, gives reasons"]
-    B --> C["3. A second AI reviews<br/>it judges the same data alone, without seeing the first answer; both must agree"]
-    C --> D["4. Hard checks<br/>fresh data, full prices, worst loss, plan still valid"]
-    D --> E["5. Order and log<br/>only then does the order go to the practice account; every trade is logged"]
-    E --> F["6. Reconcile and review<br/>next day, match the log to the broker; stop if they differ; keep what works, drop what fails"]
+    MD["Market data in"] --> SL
+    subgraph SL["Strategy layer"]
+      direction TB
+      A["A Rule strategy<br/>open when conditions fire"]
+      B["B AI strategy<br/>decides from prices and structure"]
+    end
+    SL --> U["Unified order entry<br/>same underlying, first arrival wins<br/>only path that writes Paper"]
+    U --> P["Position management<br/>take-profit, stop, and rule close"]
+    P --> E["Rolling AI evolution<br/>decision-time snapshot, incl. no open<br/>confirm and shadow check, then write back"]
+    E -.->|write-back add · tune| A
 ```
+
+<p align="center">
+  <img src="assets/framework.png" width="420" alt="Paper Desk system architecture">
+</p>
+
+One channel: market data into the strategy layer, then unified order entry, position management, and rolling AI evolution. The dashed line is the strategy write-back (add · tune). It takes effect after a person confirms it and a shadow check passes.
 
 ## What the code in this repo is
 
-The code demos step 4, the hard checks: a trade is proposed, it passes the checks, it goes into the book, and a later quote shows the profit or loss. The AI decision and the second AI's review are not in the demo.
+The code in this repository is the hard-check and write-to-Paper demo: a trade is proposed, it passes the checks, it is written to the book, and a later quote shows the profit or loss. The demo uses synthetic data and toy strategies. Real strategies, market feeds, and broker wiring are not in this repository.
 
 You need Python 3.11 or newer. There are no packages to install.
 
@@ -58,7 +75,7 @@ What just happened, in plain words:
 
 1. The sample file holds two made-up quotes for one fake call option. Bid 1.20, ask 1.35. Fifteen minutes later: bid 1.10, ask 1.25.
 2. One toy strategy proposes a trade: buy the call. Its worst loss is the price paid, 1.35. The second strategy abstains, as it always does.
-3. Two checks run. One checks the data is complete. One checks the worst loss is a clear number. Then a final risk gate. All pass.
+3. Two checks run. One checks the data is complete. One checks the worst loss is a clear number. Then a final gate. All pass.
 4. The trade is written to the book once, at 1.35.
 5. The second quote marks it at 1.10. On paper, the trade is down. Nothing real was bought.
 
@@ -81,6 +98,7 @@ There is also a static web page in `web/index.html`. Open it in a browser. It sh
 | `paper_desk/demo.py` | Runs the demo above and prints the report. |
 | `sample/synthetic_flow.json` | The made-up quotes used by the demo and the tests. |
 | `tests/test_pipeline.py` | The 12 tests. |
+| `assets/framework.png` | Diagram of the system architecture. |
 
 ## The safety rules
 
@@ -89,12 +107,11 @@ There is also a static web page in `web/index.html`. Open it in a browser. It sh
 - **No invented prices.** If a quote has no price, the desk does not make one up.
 - **Write once.** The same trade cannot enter the book twice.
 
-## How the demo differs from the real system
+## What this repository publishes
 
-- **Data**: the demo uses fake data. The real system uses real prices and real signals.
-- **Strategies**: the demo uses a toy strategy. The real strategies are not public.
-- **Steps**: the demo is one small stretch in the middle. The real system also watches open positions and sends a daily report. The demo does not.
-- **AI decisions**: the demo has no AI in it, only program checks. In the real system, an AI makes the call, and a second AI reviews it on its own.
+- **Public code:** a synthetic hard-check and Paper-ledger demo, with toy strategies.
+- **Running system:** the closed loop in the diagram above. Paper only. Live is off. No real account.
+- **Not in this repository:** real strategies and their settings, live market feeds, and broker wiring.
 
 ## What is not in this repo
 
