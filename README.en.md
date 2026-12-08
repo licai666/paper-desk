@@ -14,21 +14,22 @@
 
 ## What this is
 
-This is a public demo of an auto-trading system for US stock options. The real system runs in private. It only uses a practice account with fake money. It never places real orders. It reads prices and trade signals. It follows its strategies. Then it opens a trade or skips. Before each trade, it runs safety checks. It writes down every trade. The next day, it checks its notes against the broker's notes. The code here shows only a small part. It uses fake data and a toy strategy.
+This system uses AI to make trading decisions for US stock options. Most trading programs follow fixed rules. They buy at one number and sell at another. This one is different. An AI reads the data and makes a plan. It must write down its reasons. But one AI is not enough. A second AI looks at the same data on its own. It cannot see the first AI's answer. The plan passes only if both agree. Then the program runs hard checks. If any check fails, no order goes out. It uses a practice account only. The money is fake. It never places real orders. The real system runs in private. This public repo holds only a small demo of the hard-check step, with fake data and a toy strategy.
 
 ## How the real system works
 
 ```mermaid
 flowchart LR
-    A["1. Get data<br/>option prices, GEX map, odd trades, signals from Discord"] --> B["2. Decide by strategy<br/>open a practice trade, or skip and say why"]
-    B --> C["3. Safety checks<br/>check the data, the prices, the worst loss; then send the order"]
-    C --> D["4. Log and reconcile<br/>log each trade; next day, check with the broker; stop if wrong"]
-    D --> E["5. Review<br/>keep the strategies that work; drop the rest"]
+    A["1. Get data<br/>option prices, GEX maps, unusual trades, Discord signals"] --> B["2. An AI decides<br/>it reads the data and charts, makes a plan, gives reasons"]
+    B --> C["3. A second AI reviews<br/>it judges the same data alone, without seeing the first answer; both must agree"]
+    C --> D["4. Hard checks<br/>fresh data, full prices, worst loss, plan still valid"]
+    D --> E["5. Order and log<br/>only then does the order go to the practice account; every trade is logged"]
+    E --> F["6. Reconcile and review<br/>next day, match the log to the broker; stop if they differ; keep what works, drop what fails"]
 ```
 
 ## What the code in this repo is
 
-The code demos one small stretch in the middle: a trade is proposed, it passes safety checks, it goes into the book, and a later quote shows the profit or loss.
+The code demos step 4, the hard checks: a trade is proposed, it passes the checks, it goes into the book, and a later quote shows the profit or loss. The AI decision and the second AI's review are not in the demo.
 
 You need Python 3.11 or newer. There are no packages to install.
 
@@ -93,6 +94,7 @@ There is also a static web page in `web/index.html`. Open it in a browser. It sh
 - **Data**: the demo uses fake data. The real system uses real prices and real signals.
 - **Strategies**: the demo uses a toy strategy. The real strategies are not public.
 - **Steps**: the demo is one small stretch in the middle. The real system also watches open positions and sends a daily report. The demo does not.
+- **AI decisions**: the demo has no AI in it, only program checks. In the real system, an AI makes the call, and a second AI reviews it on its own.
 
 ## What is not in this repo
 
