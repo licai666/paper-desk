@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">Paper Desk</title>
+  <desc id="logoDesc">Simple geometric P on a navy field with a teal baseline.</desc>
+  <rect width="64" height="64" rx="10" fill="#0B1F3A"/>
+  <path d="M19 46V17H41V33H19" stroke="#F4F7F8" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt"/>
+  <path d="M15 51H49" stroke="#14756F" stroke-width="3" stroke-linecap="butt"/>
+</svg>

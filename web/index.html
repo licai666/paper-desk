@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Desk</title>
+  <meta name="description" content="Paper-only US options multi-family desk with fail-closed gates.">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="./">
+        <img src="../assets/logo.svg" width="40" height="40" alt="Paper Desk mark">
+        <span>Paper Desk</span>
+      </a>
+      <nav aria-label="Repository">
+        <a href="../docs/architecture.md">Architecture</a>
+        <a href="../BRAND.md">Brand</a>
+        <a href="../docs/scrub-checklist.md">Scrub checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero">
+        <p class="kicker">Public scaffold</p>
+        <h1>Paper Desk</h1>
+        <p class="tagline">Paper-only US options multi-family desk with fail-closed gates.</p>
+        <p class="lead">Strategy families propose. Risk gates reject anything incomplete. One writer records a paper fill. Live routing is off, and a missing price is never invented.</p>
+      </section>
+
+      <section aria-labelledby="pipeline-title">
+        <h2 id="pipeline-title">Pipeline</h2>
+        <ol class="pipeline">
+          <li>
+            <span>01</span>
+            <h3>Ingest</h3>
+            <p>Flow Data supplies dealer-GEX and unusual-flow snapshots. A gap stays a gap.</p>
+          </li>
+          <li>
+            <span>02</span>
+            <h3>Ledger</h3>
+            <p>Snapshots, proposals, decisions, paper fills, and accounting entries are appended once.</p>
+          </li>
+          <li>
+            <span>03</span>
+            <h3>Proposals</h3>
+            <p>Families suggest a defined-risk structure. A proposal is not an order.</p>
+          </li>
+          <li>
+            <span>04</span>
+            <h3>Risk</h3>
+            <p>Every gate must pass. The default decision is reject.</p>
+          </li>
+          <li>
+            <span>05</span>
+            <h3>Paper writer</h3>
+            <p>One writer records each accepted proposal a single time.</p>
+          </li>
+          <li>
+            <span>06</span>
+            <h3>Accounting</h3>
+            <p>Premium follows the fill. Marks come only from a later snapshot.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="features-title">
+        <h2 id="features-title">What this scaffold specifies</h2>
+        <ul class="cards">
+          <li>
+            <h3>Paper only</h3>
+            <p>Fills exist as ledger events. This tree has no live order path.</p>
+          </li>
+          <li>
+            <h3>Fail-closed gates</h3>
+            <p>Stale data, a missing field, or a failed check stops the proposal.</p>
+          </li>
+          <li>
+            <h3>Flow Data</h3>
+            <p>A read-only adapter for a third-party dealer-GEX / unusual-flow API.</p>
+          </li>
+          <li>
+            <h3>Arm A and Arm B</h3>
+            <p>Both arms must accept the same proposal. One rejection leaves the writer idle.</p>
+          </li>
+          <li>
+            <h3>Multi-family proposals</h3>
+            <p>More than one family can suggest a structure. None of them write the book.</p>
+          </li>
+          <li>
+            <h3>One paper writer</h3>
+            <p>The same proposal cannot be booked twice.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="walls-title">
+        <h2 id="walls-title">Walls</h2>
+        <ul class="walls">
+          <li>
+            <h3>Paper only</h3>
+            <p>The book is a paper ledger.</p>
+          </li>
+          <li>
+            <h3>Live off</h3>
+            <p>No broker session and no order router.</p>
+          </li>
+          <li>
+            <h3>Fail closed</h3>
+            <p>Incomplete input does not become a fill.</p>
+          </li>
+          <li>
+            <h3>No invented prices</h3>
+            <p>If the feed has no price, the desk does not make one up.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Paper scaffold. Live routing is off. No performance figures are stated or implied.</p>
+    </div>
+  </footer>
+</body>
+</html>
