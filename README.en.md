@@ -1,118 +1,75 @@
-<p align="center">
-  <img src="assets/logo.svg" width="72" alt="Paper Desk logo">
-</p>
+# Paper Desk (Public Demo)
 
-<h1 align="center">Paper Desk</h1>
+This is the public demo of my personal U.S. options trading system. The live system connects to a brokerage paper account and contains my real strategies and parameters, so its source is not public. This demo re-implements the same workflow and the same rules on real market data — options trading, AI decisions, and rolling evolution end to end — with a verification report you can reproduce with a single command.
 
-<p align="center"><a href="README.md">简体中文</a> | <b>English</b> | <a href="README.zh-Hant.md">繁體中文</a></p>
+In short: it trades **options**, not stocks. The underlying is the S&P 500 ETF (SPY). Four strategies buy SPY calls and puts in a paper account — long only, they buy to open and never sell to open — while the system handles bookkeeping, reconciliation, post-trade review and evolution, and produces a final report.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT">
-  <img src="https://img.shields.io/badge/tests-12%20passing-brightgreen" alt="Tests: 12 passing">
-</p>
+Scope: this demo covers the options side only. My system also trades stocks (sector rotation); the public evidence for that side lives in [us-sector-rotation](https://github.com/licai666/us-sector-rotation) — a real-data backtest, a database, and an independent re-implementation that reproduces it. Together, the two repositories are the complete public record for "stocks + options".
 
-## What this is
+Languages: [简体中文](README.md) · [繁體中文](README.zh-Hant.md)
 
-Paper Desk is a paper-only desk for US stock options. Market data enters the strategy layer on one channel: rule strategy A opens when its conditions fire, and AI strategy B decides on its own from market data and structure. Both paths go through unified order entry (same underlying, first arrival wins; the only path that writes Paper) into position management. Rolling AI evolution uses the snapshot from the decision moment and the outcome, including cases that never opened, and after a person confirms and a shadow check passes, writes back a new rule or tunes an existing one. Live is off. It does not connect to a real account. This repository open-sources a synthetic demo of the hard checks and the ledger. Real strategies, market-data interfaces, and broker connections are not in the public tree.
+What the verification report looks like (generate the full report locally with `python -m paper_desk`):
 
-## System architecture
+![Verification Report Screenshot](report-preview.png)
 
-```mermaid
-flowchart LR
-    MD["Market data in"] --> SL
-    subgraph SL["Strategy layer"]
-      direction TB
-      A["A Rule strategy<br/>open when conditions fire"]
-      B["B AI strategy<br/>decides from market data and structure"]
-    end
-    SL --> U["Unified order entry<br/>same underlying, first arrival wins<br/>only path that writes Paper"]
-    U --> P["Position management<br/>take-profit, stop, and rule close"]
-    P --> E["Rolling AI evolution<br/>decision-time snapshot, incl. no open<br/>confirm and shadow check, then write back"]
-    E -.->|write-back add · tune| A
-```
+## Run It in One Command
 
-<p align="center">
-  <img src="assets/framework.png" width="420" alt="Paper Desk system architecture">
-</p>
-
-The figure above is the closed loop Paper Desk runs on and later work follows. The dashed line is the strategy write-back (add · tune).
-
-## What the code in this repo is
-
-The code in this repository is the hard-check and write-to-Paper demo: a trade is proposed, it passes the checks, it is written to the book, and a later quote shows the profit or loss. The demo uses synthetic data and toy strategies. Real strategies, market feeds, and broker wiring are not in this repository.
-
-You need Python 3.11 or newer. There are no packages to install.
+Requirements: Python 3.11 or newer. Nothing to install, no network access, no accounts or API keys.
 
 ```bash
-git clone https://github.com/licai666/paper-desk.git
-cd paper-desk
 python -m paper_desk
 ```
 
-The demo prints this:
+It takes about 10 seconds and writes `report.html` next to the code. There is no randomness and no clock dependence: whoever runs it, on whatever machine, gets a byte-for-byte identical report.
 
-```text
-Paper Desk demo
-Dataset: SYNTHETIC SAMPLE
-File: synthetic_flow.json
-Gaps: 0
-Family debit_family: propose
-Family abstain_family: abstain
-Risk debit_family:syn-001: accept (all checks passed)
-Paper fill debit_family:syn-001 SYN-20260619-C-100 limit 1.35 (SYNTHETIC)
-Mark debit_family:syn-001: 1.10 from syn-002 (synthetic quote)
-Live routing is off. No account figure is computed.
-```
+## How It Works
 
-What just happened, in plain words:
+![System Architecture](framework.en.png)
 
-1. The sample file holds two made-up quotes for one fake call option. Bid 1.20, ask 1.35. Fifteen minutes later: bid 1.10, ask 1.25.
-2. One toy strategy proposes a trade: buy the call. Its worst loss is the price paid, 1.35. The second strategy abstains, as it always does.
-3. Two checks run. One checks the data is complete. One checks the worst loss is a clear number. Then a final gate. All pass.
-4. The trade is written to the book once, at 1.35.
-5. The second quote marks it at 1.10. On paper, the trade is down. Nothing real was bought.
+1. **Market data**: real SPY options chains, 2022–2025 — daily end-of-day extracts with actual bid/ask quotes, volume, open interest, implied volatility and Delta.
+2. **Four strategies put in orders**: three rule-based strategies (Trend: buy calls into strength; Pullback: buy calls after a sharp dip; Defense: buy puts into a sell-off) plus one AI strategy (how it decides is covered under Honest Notes below). Each submits its orders daily.
+3. **Pre-trade hard checks**: every order passes a gate first — enough cash, no duplicate position, actual volume that day. Fail any check and the order is blocked on the spot; it never reaches execution.
+4. **Simulated fills and bookkeeping**: buys fill at the day's ask and sells at the day's bid, so the spread is paid in full; a $0.65 commission is charged per contract. Every fill is booked, positions are marked to market daily, and exits follow the rules. At the end of each period, all cash flows are replayed and reconciled against the ledger.
+5. **Review and evolution**: at each quarter-end, the AI acts as coach — it reads the scorecards and proposes improvements. Every proposal is first shadow-validated by re-running all historical quarters (the total must improve, no single quarter may get worse, and the trade count must not collapse). Anything that makes results worse is vetoed; only what passes is written back into the rules — and the vetoed proposals are documented in the report too.
+6. **The comparison**: a no-AI version (the original rules, frozen) and a with-AI version (AI strategy + quarter-by-quarter evolution) run side by side over the same four years. Any gap can only come from the AI, and the report attributes it — how much the AI strategy earned, and how much the evolution earned.
 
-Run the tests with `python -m pytest`. There are 12. They check more than the happy path: a missing price, old data, a failed check, and the same trade sent twice.
+## Headline Results (all figures produced by the program; full detail in `report.html`)
 
-There is also a static web page in `web/index.html`. Open it in a browser. It shows this demo as a page.
+One comparison runs through the whole report: **no AI vs. with AI** — same starting rules, same money ($100,000 per quarter; the no-AI version splits it across three strategies, the with-AI version across four), same four years of market data (2022–2025, each quarter starting fresh).
 
-## The code, file by file
+- No AI (three rule-based strategies, original rules, frozen): **+$48,536 over four years (+48.5%)**.
+- With AI (same start, plus the AI strategy and the AI coach's rolling quarterly evolution): **+$64,917 (+64.9%)** — $16,381 more.
+- Where the extra came from: the AI strategy ran $25,000 and made +$28,308, the best-performing slice of capital in the system. The coach's evolution added +$2,269 on the same capital for the rule strategies (5 of 45 proposals adopted, all in the first five quarters), mostly by losing less in down quarters — about $5,700 less lost across 2022Q4, 2023Q1 and 2023Q3 combined. Evolution is not oversold here: in the last three years not a single proposal passed validation, and the ledger says so.
+- A separate comparison (hand-tuned rules): diagnosing the rulebook piece by piece and rebuilding it (Delta-based strike selection, a trailing take-profit, a drawdown brake) lifted the four-year result from +$4,815 to +$24,425 on a year-by-year basis — a different route from AI evolution, documented in the report's appendix.
 
-| File | What it does |
-| --- | --- |
-| `paper_desk/ingest.py` | Reads quotes. Rejects any quote with a missing field. |
-| `paper_desk/proposals.py` | The two toy strategies. One proposes, one abstains. |
-| `paper_desk/arms.py` | The two checks: one for complete data, one for a clear worst loss. |
-| `paper_desk/risk.py` | The last gate before a trade is written. Any failed check means no. |
-| `paper_desk/writer.py` | Writes an approved trade to the book. It refuses to write the same trade twice. |
-| `paper_desk/ledger.py` | The book. Every event is kept, with its reason. |
-| `paper_desk/accounting.py` | Paper profit and loss. A trade with no later quote stays unmarked. |
-| `paper_desk/flow_data.py` | Loads the made-up sample file. Checks that it is labeled synthetic. |
-| `paper_desk/demo.py` | Runs the demo above and prints the report. |
-| `sample/synthetic_flow.json` | The made-up quotes used by the demo and the tests. |
-| `tests/test_pipeline.py` | The 12 tests. |
-| `assets/framework.png` | Diagram of the system architecture. |
+## Design Decisions
 
-## The safety rules
+**Why buy options only, never sell them?**
+A buyer can lose at most the premium paid — risk is capped. A seller's exposure is far larger. The live system's rule is buy-only, and this demo keeps that discipline.
 
-- **Paper only.** Every trade here is a paper trade. The code has no way to reach a real account.
-- **When in doubt, stop.** Missing data, old data, or a failed check means nothing is recorded.
-- **No invented prices.** If a quote has no price, the desk does not make one up.
-- **Write once.** The same trade cannot enter the book twice.
+**Why a trailing take-profit instead of a fixed one?**
+Selling at a fixed +50% cuts big trend winners in half. Piece-by-piece ablation showed that dropping the fixed target, exiting only after a 35% pullback from the position's peak, and loosening the stop-loss to −60% as a pure floor lifted the four-year total from +$11,272 to +$24,425. A spot-price stop and a volatility filter were each tested on their own too; stacked on top of the trailing exit they conflicted, so they were left out — every part has to earn its place individually.
 
-## What this repository publishes
+**Why must evolution pass shadow validation first?**
+An improvement that sounds right in a review is not necessarily an improvement. It gets re-run first; if results get worse, it is vetoed. The validation also carries an anti-gaming clause: slash the budget until no contract is affordable and the P&L becomes zero, which looks like "no losses" — so adoption also requires the trade count not to collapse. Proposals the AI makes for itself face exactly the same gate. No privileges.
 
-- **Public code:** a synthetic hard-check and Paper-ledger demo, with toy strategies.
-- **Running system:** the closed loop in the diagram above. Paper only. Live is off. No real account.
-- **Not in this repository:** real strategies and their settings, live market feeds, and broker wiring.
+**Why is reconciliation read-only — reporting discrepancies instead of fixing them?**
+Reconciliation exists to find where the ledger and the positions disagree and to surface it for a human to handle. If it quietly edited the ledger itself, the source of an error could never be traced. The live system adopted this rule after a design review; the demo keeps it unchanged.
 
-## What is not in this repo
+## Honest Notes
 
-- the real trading strategies and their settings;
-- any live market data feed;
-- any broker connection.
+**What is real:**
 
-## License
+- The SPY options chains are real historical data: a public GitHub dataset (a mirror of the Dubach options dataset, MIT-licensed), full end-of-day chains. The repository ships a slimmed extract only — expiries 20–50 days out, strikes within ±8% of spot, two-sided quotes required — stored as `.csv.gz`, about 13 MB for the four years, decompressed on the fly at runtime. In numbers: **673,433 rows** of options data (232,356 in 2022 / 127,132 in 2023 / 152,454 in 2024 / 161,491 in 2025, covering 991 trading days); 1,254 rows of SPY daily bars (2021-12-08 to 2026-12-07); AI decisions based on point-in-time snapshots on 386 decision days.
+- SPY daily bars come from Yahoo Finance; the underlying closes inside the options data match the daily bars on spot checks.
+- Every figure in the report is produced by actually running the program, and is reported as it came out — losing years and failed evolution attempts are never edited away.
 
-MIT
+**What is a demo:**
+
+- The AI strategy's decisions are replayed. During production, a real AI (Codex) judged point-in-time snapshots on each decision day (Mondays and Thursdays) — buy a call / buy a put / stay out, each with a one-line reason. Snapshots contain only data available that day. The decisions ship as files in this repository and are replayed at runtime, which is why no API key is needed.
+- The coach's evolution proposals work the same way: generated by the AI during production from each period's real scorecards, with proposals and validation outcomes archived in `data/rolling*.json` and re-checked at runtime.
+- All four strategies are simplified teaching versions. They exist to demonstrate the workflow and the evolution mechanism, not to represent the live system's real strategies. Inputs the live system uses — GEX, options order flow — have no free, reproducible historical source, so they are out of scope for this demo.
+
+## How This Maps to the Live System
+
+Which part of the live system each step of this demo corresponds to, and where the rules came from: [docs/对应表.md](docs/对应表.md). How the authenticity claims can be checked: [docs/真实性说明.md](docs/真实性说明.md). Source material: [docs/证据页.md](docs/证据页.md). Common questions, answered in one place: [docs/问答备忘.md](docs/问答备忘.md).

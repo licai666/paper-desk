@@ -1,0 +1,63 @@
+2022Q1: A(naive,noAI) -357 | B(rolling) 2,987 cfg_keys 0
+  2022Q1 prop {'trend_ret20_min': 0.04, 'spot_stop_ma': 50} hist 2,987 -> 2,751 -> rejected
+  2022Q1 prop {'pullback_ret5_max': -0.03, 'pullback_ma_window': 20, 'pullback_mode': 'stabilize'} hist 2,987 -> 2,987 -> rejected
+  2022Q1 prop {'defense_day_drop': -0.03, 'budget_frac': 0.03} hist 2,987 -> 3,324 -> rejected
+2022Q2: A(naive,noAI) -3,217 | B(rolling) 3,257 cfg_keys 0
+  2022Q2 prop {'trend_ret20_min': 0.04} hist 6,244 -> 7,450 -> rejected
+  2022Q2 prop {'pullback_mode': 'stabilize'} hist 6,244 -> 6,244 -> rejected
+  2022Q2 prop {'dd_brake': 0.08, 'dd_pause_days': 10.0, 'brake_exempt_arms': ['defense']} hist 6,244 -> 6,244 -> rejected
+2022Q3: A(naive,noAI) -282 | B(rolling) 391 cfg_keys 0
+  2022Q3 prop {'pullback_mode': 'stabilize', 'pullback_ma_window': 50} hist 6,635 -> 8,865 -> ADOPTED
+  2022Q3 prop {'stop_loss': -0.3, 'time_stop_days': 10.0} hist 8,865 -> 10,944 -> ADOPTED
+  2022Q3 prop {'budget_frac': 0.05, 'dd_brake': 0.08, 'dd_pause_days': 10.0} hist 10,944 -> 10,951 -> ADOPTED
+2022Q4: A(naive,noAI) -8,546 | B(rolling) -7,279 cfg_keys 7
+  2022Q4 prop {'trend_ret20_min': 0.04, 'budget_frac': 0.03} hist 3,672 -> -3,918 -> rejected
+  2022Q4 prop {'pullback_ret5_max': -0.01, 'pullback_mode': 'stabilize', 'pullback_ma_window': 50} hist 3,672 -> 990 -> rejected
+  2022Q4 prop {'stop_loss': -0.25, 'time_stop_days': 7.0, 'dd_brake': 0.06, 'dd_pause_days': 10.0} hist 3,672 -> 4,024 -> ADOPTED
+2023Q1: A(naive,noAI) -9,017 | B(rolling) -6,628 cfg_keys 7
+  2023Q1 prop {'trend_ret20_min': 0.04, 'budget_frac': 0.03} hist -2,604 -> -4,389 -> rejected
+  2023Q1 prop {'pullback_ma_window': 20, 'pullback_mode': 'legacy'} hist -2,604 -> -1,815 -> ADOPTED
+  2023Q1 prop {'stop_loss': -0.2, 'time_stop_days': 5.0} hist -1,815 -> -7,371 -> rejected
+2023Q2: A(naive,noAI) 15,444 | B(rolling) 18,685 cfg_keys 7
+  2023Q2 prop {'budget_frac': 0.06} hist 16,871 -> 5,943 -> rejected
+  2023Q2 prop {'pullback_mode': 'stabilize', 'pullback_ma_window': 50} hist 16,871 -> 16,081 -> rejected
+  2023Q2 prop {'time_stop_days': 10.0} hist 16,871 -> 16,871 -> rejected
+2023Q3: A(naive,noAI) -9,281 | B(rolling) -6,120 cfg_keys 7
+  2023Q3 prop {'trend_ret20_min': 0.04, 'budget_frac': 0.03} hist 10,750 -> -3,902 -> rejected
+  2023Q3 prop {'pullback_mode': 'stabilize', 'pullback_ma_window': 50} hist 10,750 -> 9,961 -> rejected
+  2023Q3 prop {'dd_brake': 0.05, 'dd_pause_days': 15.0} hist 10,750 -> -7,276 -> rejected
+2023Q4: A(naive,noAI) 35,276 | B(rolling) 45,237 cfg_keys 7
+  2023Q4 prop {'pullback_mode': 'stabilize', 'pullback_ma_window': 50} hist 55,987 -> 55,198 -> rejected
+  2023Q4 prop {'budget_frac': 0.04, 'stop_loss': -0.2} hist 55,987 -> 25,687 -> rejected
+  2023Q4 prop {'time_stop_days': 10.0} hist 55,987 -> 55,987 -> rejected
+2024Q1: A(naive,noAI) 29,811 | B(rolling) 33,624 cfg_keys 7
+  2024Q1 prop {'budget_frac': 0.03} hist 89,612 -> 44,032 -> rejected
+  2024Q1 prop {'pullback_mode': 'stabilize'} hist 89,612 -> 88,822 -> rejected
+  2024Q1 prop {'time_stop_days': 10.0} hist 89,612 -> 89,612 -> rejected
+2024Q2: A(naive,noAI) 1,620 | B(rolling) 1,730 cfg_keys 7
+  2024Q2 prop {'pullback_mode': 'stabilize', 'pullback_ma_window': 50} hist 91,342 -> 90,553 -> rejected
+  2024Q2 prop {'trailing_stop': 0.35} hist 91,342 -> 92,000 -> rejected
+  2024Q2 prop {'budget_frac': 0.04} hist 91,342 -> 54,003 -> rejected
+2024Q3: A(naive,noAI) -11,908 | B(rolling) -11,496 cfg_keys 7
+  2024Q3 prop {'trend_ret20_min': 0.04, 'budget_frac': 0.03} hist 79,846 -> 22,664 -> rejected
+  2024Q3 prop {'pullback_mode': 'stabilize', 'pullback_ma_window': 50} hist 79,846 -> 79,057 -> rejected
+  2024Q3 prop {'time_stop_days': 10.0} hist 79,846 -> 79,706 -> rejected
+2024Q4: A(naive,noAI) -9,579 | B(rolling) -11,296 cfg_keys 7
+  2024Q4 prop {'trend_ret20_min': 0.04, 'budget_frac': 0.03} hist 68,550 -> 19,539 -> rejected
+  2024Q4 prop {'pullback_mode': 'stabilize', 'pullback_ma_window': 50} hist 68,550 -> 67,761 -> rejected
+  2024Q4 prop {'dd_brake': 0.05, 'dd_pause_days': 15.0} hist 68,550 -> 57,758 -> rejected
+2025Q1: A(naive,noAI) -5,764 | B(rolling) -9,890 cfg_keys 7
+  2025Q1 prop {'trend_ret20_min': 0.04, 'budget_frac': 0.03} hist 58,660 -> 22,516 -> rejected
+  2025Q1 prop {'pullback_mode': 'stabilize', 'pullback_ma_window': 50} hist 58,660 -> 57,871 -> rejected
+  2025Q1 prop {'stop_loss': -0.2, 'take_profit': 0.5} hist 58,660 -> 47,547 -> rejected
+2025Q2: A(naive,noAI) 7,434 | B(rolling) 12,413 cfg_keys 7
+  2025Q2 prop {'budget_frac': 0.04, 'dd_brake': 0.05} hist 71,073 -> 38,590 -> rejected
+  2025Q2 prop {'pullback_mode': 'stabilize', 'pullback_ma_window': 20} hist 71,073 -> 70,284 -> rejected
+  2025Q2 prop {'time_stop_days': 10.0, 'trailing_stop': 0.3} hist 71,073 -> 70,547 -> rejected
+2025Q3: A(naive,noAI) 8,232 | B(rolling) 8,710 cfg_keys 7
+  2025Q3 prop {'pullback_mode': 'stabilize'} hist 79,783 -> 78,994 -> rejected
+  2025Q3 prop {'defense_day_drop': -0.04} hist 79,783 -> 77,019 -> rejected
+  2025Q3 prop {'budget_frac': 0.03} hist 79,783 -> 45,649 -> rejected
+2025Q4: A(naive,noAI) -5,525 | B(rolling) -9,409 cfg_keys 7
+WROTE data/rolling_q3.json
+totals: A 34,340 | B 64,917 | B AI arm 28,308

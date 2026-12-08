@@ -1,0 +1,763 @@
+{
+ "quarters": [
+  "2022Q1",
+  "2022Q2",
+  "2022Q3",
+  "2022Q4",
+  "2023Q1",
+  "2023Q2",
+  "2023Q3",
+  "2023Q4",
+  "2024Q1",
+  "2024Q2",
+  "2024Q3",
+  "2024Q4",
+  "2025Q1",
+  "2025Q2",
+  "2025Q3",
+  "2025Q4"
+ ],
+ "frozen_v3": {
+  "2022Q1": -874.9,
+  "2022Q2": -3507.2,
+  "2022Q3": -4605.4,
+  "2022Q4": -6263.05,
+  "2023Q1": -3564.3,
+  "2023Q2": 12068.5,
+  "2023Q3": -5119.6,
+  "2023Q4": 32736.1,
+  "2024Q1": 33693.85,
+  "2024Q2": 5571.95,
+  "2024Q3": -1810.35,
+  "2024Q4": -10126.8,
+  "2025Q1": -5526.1,
+  "2025Q2": 7510.9,
+  "2025Q3": 3631.55,
+  "2025Q4": 230.4
+ },
+ "rolling_q": {
+  "2022Q1": -874.9,
+  "2022Q2": -3507.2,
+  "2022Q3": -4605.4,
+  "2022Q4": -5073.75,
+  "2023Q1": -2709.6,
+  "2023Q2": 9245.85,
+  "2023Q3": -4475.9,
+  "2023Q4": 32254.8,
+  "2024Q1": 30823.85,
+  "2024Q2": 7681.75,
+  "2024Q3": -1455.35,
+  "2024Q4": -10126.8,
+  "2025Q1": -5526.1,
+  "2025Q2": 7510.9,
+  "2025Q3": 1952.9,
+  "2025Q4": 230.4
+ },
+ "rounds": [
+  {
+   "after": "2022Q1",
+   "proposals": [
+    {
+     "text": "提高趋势入场门槛，并收紧单笔止损。",
+     "basis": "趋势臂交易3次、0次盈利，亏损606.6美元，值得优先控制风险。",
+     "changes": {
+      "trend_ret20_min": 0.04,
+      "stop_loss": -0.4
+     },
+     "shadow_before": -874.9,
+     "shadow_after": -975.9,
+     "adopted": false
+    },
+    {
+     "text": "让回调臂采用贴线企稳打法，并设置固定止盈。",
+     "basis": "回调臂交易0次、盈亏0美元，当前成绩不足以判断其表现。",
+     "changes": {
+      "pullback_mode": "stabilize",
+      "take_profit": 0.5
+     },
+     "shadow_before": -874.9,
+     "shadow_after": -874.9,
+     "adopted": false
+    },
+    {
+     "text": "降低单笔预算比例，并更早触发回撤刹车。",
+     "basis": "系统总亏损874.9美元，其中AI臂1次交易亏损268.3美元。",
+     "changes": {
+      "budget_frac": 0.03,
+      "dd_brake": 0.05,
+      "dd_pause_days": 10.0
+     },
+     "shadow_before": -874.9,
+     "shadow_after": 0.0,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.6
+   }
+  },
+  {
+   "after": "2022Q2",
+   "proposals": [
+    {
+     "text": "收紧单笔止损并缩短持仓时间，限制亏损继续扩大。",
+     "basis": "趋势臂3笔全亏、合计亏损2694.9美元，AI臂1笔亏损812.3美元。",
+     "changes": {
+      "stop_loss": -0.4,
+      "time_stop_days": 7.0
+     },
+     "shadow_before": -4382.099999999999,
+     "shadow_after": -3132.1,
+     "adopted": false
+    },
+    {
+     "text": "提高趋势入场门槛，并增加标的价格跌破50日均线的止损条件。",
+     "basis": "趋势臂3笔交易全部亏损，合计亏损2694.9美元，占总亏损3507.2美元的约77%。",
+     "changes": {
+      "trend_ret20_min": 0.03,
+      "spot_stop_ma": 50
+     },
+     "shadow_before": -4382.099999999999,
+     "shadow_after": -3694.1,
+     "adopted": false
+    },
+    {
+     "text": "采用回调企稳打法，并降低单笔预算比例。",
+     "basis": "回调臂交易0笔，而已有的4笔交易合计亏损3507.2美元。",
+     "changes": {
+      "pullback_mode": "stabilize",
+      "pullback_ma_window": 50,
+      "budget_frac": 0.03
+     },
+     "shadow_before": -4382.099999999999,
+     "shadow_after": 0.0,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.6
+   }
+  },
+  {
+   "after": "2022Q3",
+   "proposals": [
+    {
+     "text": "收紧统一止损线，限制单笔期权亏损。",
+     "basis": "本季度总亏损4605.4美元，18笔交易仅有3笔盈利。",
+     "changes": {
+      "stop_loss": -0.4
+     },
+     "shadow_before": -8987.5,
+     "shadow_after": -7213.5,
+     "adopted": true
+    },
+    {
+     "text": "将回调策略改为贴线企稳后买入。",
+     "basis": "回调臂2笔交易全部亏损，合计亏损1568.6美元。",
+     "changes": {
+      "pullback_mode": "stabilize"
+     },
+     "shadow_before": -7213.5,
+     "shadow_after": -5644.9,
+     "adopted": true
+    },
+    {
+     "text": "降低单笔预算比例，控制各策略臂的单次风险。",
+     "basis": "AI臂3笔交易全部亏损，合计亏损2921.9美元。",
+     "changes": {
+      "budget_frac": 0.03
+     },
+     "shadow_before": -5644.9,
+     "shadow_after": 0.0,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2022Q4",
+   "proposals": [
+    {
+     "text": "收紧趋势入场门槛，并降低单笔预算，观察趋势臂的交易质量。",
+     "basis": "趋势臂 5 笔交易仅 1 笔盈利，合计亏损 3587.50 美元，样本仍较少。",
+     "changes": {
+      "trend_ret20_min": 0.04,
+      "budget_frac": 0.03
+     },
+     "shadow_before": -10718.65,
+     "shadow_after": 0.0,
+     "adopted": false
+    },
+    {
+     "text": "将止损线从 -40% 收紧至 -30%，并将时间止损从 10 天缩短至 7 天。",
+     "basis": "全系统 8 笔交易合计亏损 5073.75 美元，其中 AI 臂 2 笔均亏损、合计亏损 1458.60 美元。",
+     "changes": {
+      "stop_loss": -0.3,
+      "time_stop_days": 7.0
+     },
+     "shadow_before": -10718.65,
+     "shadow_after": -8986.199999999999,
+     "adopted": false
+    },
+    {
+     "text": "保留回调企稳模式并放宽回调门槛至 -2%，观察能否产生可评估的入场样本。",
+     "basis": "回调臂本季度交易 0 笔、盈亏为 0 美元，尚无法评价其表现。",
+     "changes": {
+      "pullback_ret5_max": -0.02,
+      "pullback_mode": "stabilize"
+     },
+     "shadow_before": -10718.65,
+     "shadow_after": -10718.65,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2023Q1",
+   "proposals": [
+    {
+     "text": "提高趋势入场门槛，减少弱趋势下的买入。",
+     "basis": "趋势臂9笔仅赢2笔，亏损3073.05美元，是主要亏损来源。",
+     "changes": {
+      "trend_ret20_min": 0.04
+     },
+     "shadow_before": -13428.25,
+     "shadow_after": -10441.1,
+     "adopted": false
+    },
+    {
+     "text": "将单笔期权止损线设为亏损30%，并把单笔预算比例设为3%。",
+     "basis": "全系统13笔交易合计亏损2709.60美元，需要控制单笔风险。",
+     "changes": {
+      "stop_loss": -0.3,
+      "budget_frac": 0.03
+     },
+     "shadow_before": -13428.25,
+     "shadow_after": 0.0,
+     "adopted": false
+    },
+    {
+     "text": "将回调均线设为20日并保留企稳入场，同时把回调门槛设为5日跌幅至少3%，增加可供验证的回调机会。",
+     "basis": "回调臂本季度交易0笔、盈亏0美元，尚无样本评估其表现。",
+     "changes": {
+      "pullback_ma_window": 20,
+      "pullback_ret5_max": -0.03,
+      "pullback_mode": "stabilize"
+     },
+     "shadow_before": -13428.25,
+     "shadow_after": -13428.25,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2023Q2",
+   "proposals": [
+    {
+     "text": "将单笔止损线从 -0.4 收紧至 -0.35，降低单笔亏损容忍度。",
+     "basis": "趋势臂交易 32 笔、盈利 8167.90 美元，但仅凭汇总成绩无法判断收紧止损是否会提高收益。",
+     "changes": {
+      "stop_loss": -0.35
+     },
+     "shadow_before": -4182.4,
+     "shadow_after": -2197.3500000000004,
+     "adopted": false
+    },
+    {
+     "text": "将时间止损从 10 天缩短至 8 天，减少持仓时间过长带来的时间价值损耗。",
+     "basis": "AI 臂交易 10 笔、盈利 1077.95 美元，但缺少持仓时长和逐笔收益数据，需要回测验证。",
+     "changes": {
+      "time_stop_days": 8.0
+     },
+     "shadow_before": -4182.4,
+     "shadow_after": -3993.0,
+     "adopted": false
+    },
+    {
+     "text": "将回调均线设为 20 日，并保留企稳后买入的打法，测试是否能增加回调机会。",
+     "basis": "回调臂在本季度交易 0 笔、盈亏 0 美元，无法从现有成绩判断其有效性。",
+     "changes": {
+      "pullback_ma_window": 20,
+      "pullback_mode": "stabilize"
+     },
+     "shadow_before": -4182.4,
+     "shadow_after": -4182.4,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2023Q3",
+   "proposals": [
+    {
+     "text": "提高趋势入场门槛，并降低单笔预算比例，减少趋势臂的风险暴露。",
+     "basis": "趋势臂17笔亏损2942.1美元，仅5笔盈利，是本季度亏损最大的策略臂。",
+     "changes": {
+      "trend_ret20_min": 0.04,
+      "budget_frac": 0.03
+     },
+     "shadow_before": -8658.3,
+     "shadow_after": 2633.85,
+     "adopted": false
+    },
+    {
+     "text": "将回调打法切换为legacy并采用20日均线，观察能否产生更多回调信号。",
+     "basis": "回调臂本季度交易0笔、盈亏0美元，现有成绩不足以评价其盈利能力。",
+     "changes": {
+      "pullback_mode": "legacy",
+      "pullback_ma_window": 20
+     },
+     "shadow_before": -8658.3,
+     "shadow_after": -8658.3,
+     "adopted": false
+    },
+    {
+     "text": "收紧共用执行手册的止损和回撤刹车，并在下一轮回测中评估对各臂的影响。",
+     "basis": "全系统亏损4475.9美元，其中AI臂6笔亏损1557.15美元，仅2笔盈利。",
+     "changes": {
+      "stop_loss": -0.3,
+      "dd_brake": 0.06,
+      "dd_pause_days": 15.0
+     },
+     "shadow_before": -8658.3,
+     "shadow_after": -4862.849999999999,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2023Q4",
+   "proposals": [
+    {
+     "text": "小幅收紧趋势入场门槛，优先筛选更强的趋势信号。",
+     "basis": "趋势臂交易37次、盈利24194.5美元，是本季度的主要利润来源。",
+     "changes": {
+      "trend_ret20_min": 0.02
+     },
+     "shadow_before": 23596.5,
+     "shadow_after": 10833.5,
+     "adopted": false
+    },
+    {
+     "text": "将回调均线设为20日，尝试增加贴线企稳的入场机会。",
+     "basis": "回调臂本季度交易0次、盈利0美元，尚无样本判断其效果。",
+     "changes": {
+      "pullback_ma_window": 20
+     },
+     "shadow_before": 23596.5,
+     "shadow_after": 23596.5,
+     "adopted": false
+    },
+    {
+     "text": "将防守入场门槛设为单日下跌2%，并在后续回测中观察触发频率和风险。",
+     "basis": "防守臂本季度交易0次、盈利0美元，尚无样本判断其效果。",
+     "changes": {
+      "defense_day_drop": -0.02
+     },
+     "shadow_before": 23596.5,
+     "shadow_after": 23525.1,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2024Q1",
+   "proposals": [
+    {
+     "text": "为趋势臂和 AI 臂增加固定止盈，并保留现有移动止盈，观察收益兑现是否更稳定。",
+     "basis": "趋势臂 53 笔盈利 25057.30 美元，AI 臂 17 笔盈利 5766.55 美元，现有汇总数据不足以判断止盈调整后的效果。",
+     "changes": {
+      "take_profit": 0.6
+     },
+     "shadow_before": 54420.35,
+     "shadow_after": 43237.5,
+     "adopted": false
+    },
+    {
+     "text": "放宽回调触发条件，并采用 20 日均线观察回调臂能否产生有效交易。",
+     "basis": "回调臂在 2024 年第一季度交易 0 笔、盈亏为 0 美元，尚无交易样本可评价其表现。",
+     "changes": {
+      "pullback_ret5_max": -0.02,
+      "pullback_ma_window": 20
+     },
+     "shadow_before": 54420.35,
+     "shadow_after": 54420.35,
+     "adopted": false
+    },
+    {
+     "text": "提高防守臂对单日下跌的敏感度，观察其能否提供更多交易机会。",
+     "basis": "防守臂在 2024 年第一季度交易 0 笔、盈亏为 0 美元，无法据此判断放宽门槛后的收益或风险。",
+     "changes": {
+      "defense_day_drop": -0.01
+     },
+     "shadow_before": 54420.35,
+     "shadow_after": 49049.299999999996,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2024Q2",
+   "proposals": [
+    {
+     "text": "将时间止损从10天缩短至8天，减少持仓时间。",
+     "basis": "趋势臂27笔盈利5344.75美元，AI臂11笔盈利2337美元，但成绩单没有提供持仓时间和单笔收益，需通过回测验证。",
+     "changes": {
+      "time_stop_days": 8.0
+     },
+     "shadow_before": 62102.1,
+     "shadow_after": 53689.450000000004,
+     "adopted": false
+    },
+    {
+     "text": "将止损线从-40%收紧至-35%，控制单笔亏损。",
+     "basis": "趋势臂27笔中12笔盈利，AI臂11笔中5笔盈利；两臂合计38笔中17笔盈利，需测试更严格止损对总收益的影响。",
+     "changes": {
+      "stop_loss": -0.35
+     },
+     "shadow_before": 62102.1,
+     "shadow_after": 61549.299999999996,
+     "adopted": false
+    },
+    {
+     "text": "将回调模式切换为legacy，测试能否增加回调臂的交易机会。",
+     "basis": "回调臂本季度交易0笔、盈亏0美元，现有成绩不足以判断该策略臂的表现。",
+     "changes": {
+      "pullback_mode": "legacy"
+     },
+     "shadow_before": 62102.1,
+     "shadow_after": 58496.9,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2024Q3",
+   "proposals": [
+    {
+     "text": "提高趋势入场门槛，并将单笔预算比例设为 0.03，减少弱趋势交易和单笔风险。",
+     "basis": "趋势臂 13 笔仅赢 2 笔，亏损 2527.25 美元。",
+     "changes": {
+      "trend_ret20_min": 0.04,
+      "budget_frac": 0.03
+     },
+     "shadow_before": 60646.75,
+     "shadow_after": 13327.8,
+     "adopted": false
+    },
+    {
+     "text": "保留企稳入场方式，将回调均线设为 20 日，并将回调门槛设为 -0.03，以增加观察回调机会的可能性。",
+     "basis": "回调臂本季度交易 0 笔、盈亏 0 美元，尚无业绩可评估。",
+     "changes": {
+      "pullback_ma_window": 20,
+      "pullback_ret5_max": -0.03,
+      "pullback_mode": "stabilize"
+     },
+     "shadow_before": 60646.75,
+     "shadow_after": 60646.75,
+     "adopted": false
+    },
+    {
+     "text": "将固定止盈设为 0.5、止损收紧至 -0.3，并保留移动止盈，作为统一退出规则的测试方案。",
+     "basis": "全系统亏损 1455.35 美元，其中 AI 臂 8 笔赢 5 笔、盈利 1071.90 美元，但现有汇总数据不足以证明新退出规则会改善表现。",
+     "changes": {
+      "take_profit": 0.5,
+      "stop_loss": -0.3,
+      "trailing_stop": 0.35
+     },
+     "shadow_before": 60646.75,
+     "shadow_after": 43458.5,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2024Q4",
+   "proposals": [
+    {
+     "text": "收紧趋势入场门槛，并降低单笔预算。",
+     "basis": "趋势臂交易12次仅胜1次，亏损7768.95美元。",
+     "changes": {
+      "trend_ret20_min": 0.04,
+      "budget_frac": 0.03
+     },
+     "shadow_before": 50519.95,
+     "shadow_after": 13327.8,
+     "adopted": false
+    },
+    {
+     "text": "缩短时间止损并收紧亏损止损，限制持仓损失。",
+     "basis": "系统共交易17次仅胜2次，总亏损10126.8美元。",
+     "changes": {
+      "time_stop_days": 7.0,
+      "stop_loss": -0.3
+     },
+     "shadow_before": 50519.95,
+     "shadow_after": 35012.85,
+     "adopted": false
+    },
+    {
+     "text": "降低回撤刹车阈值并延长暂停时间，控制连续亏损。",
+     "basis": "AI臂交易5次仅胜1次，亏损2357.85美元；系统总亏损10126.8美元。",
+     "changes": {
+      "dd_brake": 0.05,
+      "dd_pause_days": 15.0
+     },
+     "shadow_before": 50519.95,
+     "shadow_after": 39539.049999999996,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.08,
+    "dd_pause_days": 10,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2025Q1",
+   "proposals": [
+    {
+     "text": "收紧趋势入场门槛，并启用标的50日均线止损。",
+     "basis": "趋势臂4笔全亏，累计亏损2773.2美元，建议先减少弱趋势入场并控制持仓风险。",
+     "changes": {
+      "trend_ret20_min": 0.04,
+      "spot_stop_ma": 50
+     },
+     "shadow_before": 44993.85,
+     "shadow_after": 10717.000000000002,
+     "adopted": false
+    },
+    {
+     "text": "将单笔预算比例设为4%，并把期权止损线收紧至亏损30%。",
+     "basis": "AI臂3笔全亏，累计亏损2752.9美元；全系统7笔交易均未获利，需优先限制单笔风险。",
+     "changes": {
+      "budget_frac": 0.04,
+      "stop_loss": -0.3
+     },
+     "shadow_before": 44993.85,
+     "shadow_after": 31194.35,
+     "adopted": false
+    },
+    {
+     "text": "将回撤刹车设为6%、暂停15天，并保留对所有策略臂的约束。",
+     "basis": "2025年第一季度总亏损5526.1美元，回调和防守臂均为0笔交易，暂无成绩支持给予任何臂刹车豁免。",
+     "changes": {
+      "dd_brake": 0.06,
+      "dd_pause_days": 15.0
+     },
+     "shadow_before": 44993.85,
+     "shadow_after": 46410.1,
+     "adopted": true
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.06,
+    "dd_pause_days": 15.0,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2025Q2",
+   "proposals": [
+    {
+     "text": "将每笔交易预算设为账户资金的 3%，限制单笔期权损失对账户的影响。",
+     "basis": "全季度只有 8 笔交易，样本不足以判断策略收益是否稳定。",
+     "changes": {
+      "budget_frac": 0.03
+     },
+     "shadow_before": 53921.0,
+     "shadow_after": 15882.25,
+     "adopted": false
+    },
+    {
+     "text": "将回调触发门槛设为 5 日收益率不高于 -2%，以检验是否能增加回调机会。",
+     "basis": "回调臂本季度交易 0 笔、盈亏为 0 美元，尚无法评价该策略的表现。",
+     "changes": {
+      "pullback_ret5_max": -0.02
+     },
+     "shadow_before": 53921.0,
+     "shadow_after": 53921.0,
+     "adopted": false
+    },
+    {
+     "text": "将防守触发门槛设为单日下跌 2%，以检验该策略能否在下跌行情中产生机会。",
+     "basis": "防守臂本季度交易 0 笔、盈亏为 0 美元，目前没有样本可用于评价该策略。",
+     "changes": {
+      "defense_day_drop": -0.02
+     },
+     "shadow_before": 53921.0,
+     "shadow_after": 53849.6,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.06,
+    "dd_pause_days": 15.0,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  },
+  {
+   "after": "2025Q3",
+   "proposals": [
+    {
+     "text": "将单笔预算比例设为 3%，降低各策略臂单次交易的风险敞口。",
+     "basis": "AI 臂 5 笔交易亏损 751.5 美元，共用预算调整会同时影响其他策略臂。",
+     "changes": {
+      "budget_frac": 0.03
+     },
+     "shadow_before": 55873.9,
+     "shadow_after": 15882.25,
+     "adopted": false
+    },
+    {
+     "text": "将回调均线设为 20 日，并保留贴线企稳后买入的模式，以测试回调策略的参与机会。",
+     "basis": "回调臂本季度交易 0 笔、盈亏 0 美元，目前无法判断该策略的胜率。",
+     "changes": {
+      "pullback_ma_window": 20,
+      "pullback_mode": "stabilize"
+     },
+     "shadow_before": 55873.9,
+     "shadow_after": 55873.9,
+     "adopted": false
+    },
+    {
+     "text": "将防守触发门槛设为单日下跌 2%，观察该策略是否能产生可评估的交易样本。",
+     "basis": "防守臂本季度交易 0 笔、盈亏 0 美元，目前没有实际交易成绩可供评估。",
+     "changes": {
+      "defense_day_drop": -0.02
+     },
+     "shadow_before": 55873.9,
+     "shadow_after": 55802.5,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "delta_target": 0.6,
+    "time_stop_days": 10,
+    "dd_brake": 0.06,
+    "dd_pause_days": 15.0,
+    "trailing_stop": 0.35,
+    "take_profit": null,
+    "stop_loss": -0.4,
+    "pullback_mode": "stabilize"
+   }
+  }
+ ]
+}

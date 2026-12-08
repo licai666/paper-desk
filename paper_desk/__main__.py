@@ -1,5 +1,6 @@
-"""Run the synthetic demo with ``python -m paper_desk``."""
+# -*- coding: utf-8 -*-
+"""入口：python -m paper_desk —— 跑完全程并生成 report.html。"""
+from paper_desk.pipeline import main
 
-from paper_desk.demo import main
-
-raise SystemExit(main())
+if __name__ == "__main__":
+    main()

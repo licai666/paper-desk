@@ -1,0 +1,195 @@
+{
+ "years": [
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "rolling_v2": {
+  "2022": -10463.45,
+  "2023": 9070.6,
+  "2024": 307.15,
+  "2025": 2565.15
+ },
+ "year_cfgs": {
+  "2022": {},
+  "2023": {
+   "trend_ret20_min": 0.04,
+   "pullback_ret5_max": -0.05,
+   "stop_loss": -0.3,
+   "time_stop_days": 10.0,
+   "dd_brake": 0.1,
+   "dd_pause_days": 10.0,
+   "budget_frac": 0.04,
+   "brake_exempt_arms": [
+    "defense"
+   ]
+  },
+  "2024": {
+   "trend_ret20_min": 0.04,
+   "pullback_ret5_max": -0.05,
+   "stop_loss": -0.3,
+   "time_stop_days": 10.0,
+   "dd_brake": 0.1,
+   "dd_pause_days": 10.0,
+   "budget_frac": 0.04,
+   "brake_exempt_arms": [
+    "defense"
+   ]
+  },
+  "2025": {
+   "trend_ret20_min": 0.04,
+   "pullback_ret5_max": -0.05,
+   "stop_loss": -0.3,
+   "time_stop_days": 10.0,
+   "dd_brake": 0.1,
+   "dd_pause_days": 10.0,
+   "budget_frac": 0.04,
+   "brake_exempt_arms": [
+    "defense"
+   ],
+   "defense_day_drop": -0.03
+  }
+ },
+ "rounds": [
+  {
+   "after_year": 2022,
+   "proposals": [
+    {
+     "text": "提高趋势臂入场门槛，并收紧回调臂的跌幅门槛，以减少较弱信号入场。",
+     "basis": "趋势臂18笔全部亏损，合计亏损12100.40美元；回调臂5笔全部亏损，合计亏损3856.50美元。",
+     "changes": {
+      "trend_ret20_min": 0.04,
+      "pullback_ret5_max": -0.05
+     },
+     "shadow_before": -10463.45,
+     "shadow_after": -3350.95,
+     "adopted": true
+    },
+    {
+     "text": "收紧止损并启用时间止损，控制亏损交易的持有风险。",
+     "basis": "全年总亏损10463.45美元，其中趋势臂亏损12100.40美元，且18笔交易无一盈利。",
+     "changes": {
+      "stop_loss": -0.3,
+      "time_stop_days": 10.0
+     },
+     "shadow_before": -3350.95,
+     "shadow_after": -2955.9,
+     "adopted": true
+    },
+    {
+     "text": "启用组合回撤刹车并降低单笔预算，同时让防守臂在暂停期间继续交易。",
+     "basis": "全年亏损10463.45美元且没有触发刹车事件；防守臂23笔中有12笔盈利，合计亏损231.60美元。",
+     "changes": {
+      "dd_brake": 0.1,
+      "dd_pause_days": 10.0,
+      "budget_frac": 0.04,
+      "brake_exempt_arms": [
+       "defense"
+      ]
+     },
+     "shadow_before": -2955.9,
+     "shadow_after": -1068.25,
+     "adopted": true
+    }
+   ],
+   "cfg_after": {
+    "trend_ret20_min": 0.04,
+    "pullback_ret5_max": -0.05,
+    "stop_loss": -0.3,
+    "time_stop_days": 10.0,
+    "dd_brake": 0.1,
+    "dd_pause_days": 10.0,
+    "budget_frac": 0.04,
+    "brake_exempt_arms": [
+     "defense"
+    ]
+   }
+  },
+  {
+   "after_year": 2023,
+   "proposals": [
+    {
+     "text": "将趋势入场门槛从 0.04 降至 0.02，测试能否捕捉更多趋势机会。",
+     "basis": "趋势臂完成 58 笔交易、盈利 6060.5 美元，但仅凭这组成绩无法确定降低门槛后的效果。",
+     "changes": {
+      "trend_ret20_min": 0.02
+     },
+     "shadow_before": 8002.35,
+     "shadow_after": 14818.6,
+     "adopted": false
+    },
+    {
+     "text": "将回调入场门槛从 -0.05 调至 -0.03，测试回调臂是否能产生足够的交易样本。",
+     "basis": "回调臂全年交易 0 笔、盈亏为 0 美元，缺少评估该策略所需的样本。",
+     "changes": {
+      "pullback_ret5_max": -0.03
+     },
+     "shadow_before": 8002.35,
+     "shadow_after": 5645.95,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "trend_ret20_min": 0.04,
+    "pullback_ret5_max": -0.05,
+    "stop_loss": -0.3,
+    "time_stop_days": 10.0,
+    "dd_brake": 0.1,
+    "dd_pause_days": 10.0,
+    "budget_frac": 0.04,
+    "brake_exempt_arms": [
+     "defense"
+    ]
+   }
+  },
+  {
+   "after_year": 2024,
+   "proposals": [
+    {
+     "text": "提高防守臂的入场门槛，并取消其回撤刹车豁免。",
+     "basis": "防守臂仅交易2次，全部亏损，合计亏损1144.60美元；组合发生了2次刹车。",
+     "changes": {
+      "defense_day_drop": -0.03
+     },
+     "shadow_before": 8309.5,
+     "shadow_after": 12433.2,
+     "adopted": true
+    },
+    {
+     "text": "适度放宽回调臂的入场门槛，观察是否能产生更多交易机会。",
+     "basis": "回调臂全年交易0次，盈亏为0美元，现有成绩不足以判断其盈利能力。",
+     "changes": {
+      "pullback_ret5_max": -0.03
+     },
+     "shadow_before": 12433.2,
+     "shadow_after": 5386.45,
+     "adopted": false
+    },
+    {
+     "text": "降低每笔权利金预算比例，以控制单笔亏损对组合的影响。",
+     "basis": "全年总盈利为307.15美元，而防守臂两笔交易合计亏损1144.60美元。",
+     "changes": {
+      "budget_frac": 0.03
+     },
+     "shadow_before": 12433.2,
+     "shadow_after": 21569.8,
+     "adopted": false
+    }
+   ],
+   "cfg_after": {
+    "trend_ret20_min": 0.04,
+    "pullback_ret5_max": -0.05,
+    "stop_loss": -0.3,
+    "time_stop_days": 10.0,
+    "dd_brake": 0.1,
+    "dd_pause_days": 10.0,
+    "budget_frac": 0.04,
+    "brake_exempt_arms": [
+     "defense"
+    ],
+    "defense_day_drop": -0.03
+   }
+  }
+ ]
+}
