@@ -122,7 +122,7 @@ def format_report(report: Report) -> str:
         lines.append(f"Family {result.family}: {result.action}")
     for decision in report.decisions:
         state = "accept" if decision.accepted else "reject"
-        detail = ", ".join(decision.reasons) if decision.reasons else "gates passed"
+        detail = ", ".join(decision.reasons) if decision.reasons else "all checks passed"
         lines.append(f"Risk {decision.proposal_id}: {state} ({detail})")
     if not report.fills:
         lines.append("Paper fills: 0")

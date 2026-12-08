@@ -22,23 +22,20 @@ body {
 }
 
 .skip {
+  position: absolute;
+  top: 0;
+  left: -10000px;
   background: var(--navy);
   border: 0;
   color: #fff;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
+  padding: 0.4rem 0.7rem;
   white-space: nowrap;
-  width: 1px;
 }
 
 .skip:focus {
-  height: auto;
-  margin: 0.5rem;
-  overflow: visible;
-  padding: 0.4rem 0.7rem;
-  width: auto;
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 10;
 }
 
 .wrap {
@@ -162,7 +159,7 @@ h2 {
   gap: 0.75rem;
 }
 
-.pipeline { grid-template-columns: repeat(6, 1fr); }
+.pipeline { grid-template-columns: repeat(5, 1fr); }
 .cards { grid-template-columns: repeat(3, 1fr); }
 .walls { grid-template-columns: repeat(4, 1fr); }
 

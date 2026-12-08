@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paper Desk</title>
-  <meta name="description" content="Paper-only US options multi-family desk with fail-closed gates.">
+  <meta name="description" content="Paper Desk: a small practice trading desk for US options, with sample data.">
   <meta name="theme-color" content="#0B1F3A">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -18,9 +18,9 @@
         <span>Paper Desk</span>
       </a>
       <nav aria-label="Repository">
-        <a href="../docs/architecture.md">Architecture</a>
+        <a href="../docs/architecture.md">How it works</a>
         <a href="../BRAND.md">Brand</a>
-        <a href="../docs/scrub-checklist.md">Scrub checklist</a>
+        <a href="../docs/scrub-checklist.md">Privacy checklist</a>
       </nav>
     </div>
   </header>
@@ -28,96 +28,91 @@
   <main id="main">
     <div class="wrap">
       <section class="hero">
-        <p class="kicker">Public scaffold</p>
+        <p class="kicker">Demo with sample data</p>
         <h1>Paper Desk</h1>
-        <p class="tagline">Paper-only US options multi-family desk with fail-closed gates.</p>
-        <p class="lead">Strategy families propose. Risk gates reject anything incomplete. One writer records a paper fill. Live routing is off, and a missing price is never invented.</p>
+        <p class="tagline">A small practice trading desk for US options.</p>
+        <p class="lead">Strategies suggest a trade. Two checkers must both agree, and only then is the trade written into a paper record. There is no connection to a broker, and a missing price is never made up.</p>
       </section>
 
       <section aria-labelledby="pipeline-title">
-        <h2 id="pipeline-title">Pipeline</h2>
+        <h2 id="pipeline-title">How it works</h2>
         <ol class="pipeline">
           <li>
             <span>01</span>
-            <h3>Ingest</h3>
-            <p>Flow Data supplies dealer-GEX and unusual-flow snapshots. A gap stays a gap.</p>
+            <h3>Data comes in</h3>
+            <p>Quotes are read from a small sample file. A missing quote is skipped, not filled in.</p>
           </li>
           <li>
             <span>02</span>
-            <h3>Ledger</h3>
-            <p>Snapshots, proposals, decisions, paper fills, and accounting entries are appended once.</p>
+            <h3>Strategies suggest</h3>
+            <p>Sample strategies suggest a trade. A suggestion is not an order.</p>
           </li>
           <li>
             <span>03</span>
-            <h3>Proposals</h3>
-            <p>Families suggest a defined-risk structure. A proposal is not an order.</p>
+            <h3>Two checkers approve</h3>
+            <p>Arm A and Arm B each check the suggestion. Both must say yes.</p>
           </li>
           <li>
             <span>04</span>
-            <h3>Risk</h3>
-            <p>Every gate must pass. The default decision is reject.</p>
+            <h3>Paper record</h3>
+            <p>One recorder writes each approved trade, and only once.</p>
           </li>
           <li>
             <span>05</span>
-            <h3>Paper writer</h3>
-            <p>One writer records each accepted proposal a single time.</p>
-          </li>
-          <li>
-            <span>06</span>
-            <h3>Accounting</h3>
-            <p>Premium follows the fill. Marks come only from a later snapshot.</p>
+            <h3>Profit or loss</h3>
+            <p>The trade is compared with a later quote. No later quote means it stays unmarked.</p>
           </li>
         </ol>
       </section>
 
       <section aria-labelledby="features-title">
-        <h2 id="features-title">What this scaffold specifies</h2>
+        <h2 id="features-title">What it does</h2>
         <ul class="cards">
           <li>
             <h3>Paper only</h3>
-            <p>Fills exist as ledger events. This tree has no live order path.</p>
+            <p>Trades are only written into a paper book. Nothing is sent to a broker.</p>
           </li>
           <li>
-            <h3>Fail-closed gates</h3>
-            <p>Stale data, a missing field, or a failed check stops the proposal.</p>
+            <h3>Safety checks</h3>
+            <p>Old data, a missing field, or a failed check stops the suggestion.</p>
           </li>
           <li>
             <h3>Flow Data</h3>
-            <p>A read-only adapter for a third-party dealer-GEX / unusual-flow API.</p>
+            <p>The data source this desk is built around: a third-party dealer-GEX / unusual-flow API. This demo does not call it.</p>
           </li>
           <li>
-            <h3>Arm A and Arm B</h3>
-            <p>Both arms must accept the same proposal. One rejection leaves the writer idle.</p>
+            <h3>Two checkers</h3>
+            <p>Arm A and Arm B must both say yes. If one says no, nothing is recorded.</p>
           </li>
           <li>
-            <h3>Multi-family proposals</h3>
-            <p>More than one family can suggest a structure. None of them write the book.</p>
+            <h3>Several strategies</h3>
+            <p>More than one strategy can suggest a trade. None of them write the paper book.</p>
           </li>
           <li>
-            <h3>One paper writer</h3>
-            <p>The same proposal cannot be booked twice.</p>
+            <h3>One recorder</h3>
+            <p>The same suggestion cannot be recorded twice.</p>
           </li>
         </ul>
       </section>
 
       <section aria-labelledby="walls-title">
-        <h2 id="walls-title">Walls</h2>
+        <h2 id="walls-title">Rules</h2>
         <ul class="walls">
           <li>
             <h3>Paper only</h3>
-            <p>The book is a paper ledger.</p>
+            <p>Every trade is a paper trade.</p>
           </li>
           <li>
             <h3>Live off</h3>
-            <p>No broker session and no order router.</p>
+            <p>No connection to a broker, so no real orders.</p>
           </li>
           <li>
-            <h3>Fail closed</h3>
-            <p>Incomplete input does not become a fill.</p>
+            <h3>When in doubt, stop</h3>
+            <p>If something is missing, nothing is recorded.</p>
           </li>
           <li>
             <h3>No invented prices</h3>
-            <p>If the feed has no price, the desk does not make one up.</p>
+            <p>If there is no price, the desk does not make one up.</p>
           </li>
         </ul>
       </section>
@@ -126,7 +121,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>Paper scaffold. Live routing is off. No performance figures are stated or implied.</p>
+      <p>Demo with sample data. Paper only, no real orders. No performance figures are shown or implied.</p>
     </div>
   </footer>
 </body>

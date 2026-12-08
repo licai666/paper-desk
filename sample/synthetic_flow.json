@@ -1,6 +1,6 @@
 {
   "dataset": "synthetic",
-  "notice": "SYNTHETIC SAMPLE. Generated for the Paper Desk demo. Not a live feed, not an account, and not a performance record. Quotes and readings are made-up inputs for the fail-closed gates.",
+  "notice": "SYNTHETIC SAMPLE. Made-up data for the Paper Desk demo. Not a live feed, not an account, and not a performance record. The safety checks read these made-up quotes.",
   "snapshots": [
     {
       "snapshot_id": "syn-001",
