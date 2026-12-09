@@ -57,6 +57,10 @@ What the verification report looks like (or [read the full report online](https:
 
 The demo is a teaching simplification, but the rules it runs on come from a complete system that runs unattended on my machine. Its real weight is in the points below — each one has a corresponding simplified implementation in this demo:
 
+![The live system's console, overview tab](console.jpg)
+
+*The live system's console (overview tab, captured outside market hours; amounts and position details masked). When data goes stale, the cards are flagged "expired" — that is the freshness rule below, visible in action.*
+
 - **A self-built market-data gateway**: all market data flows through one gateway first — the full live options chain, tick trades with Greeks, order-book quotes and order flow (pushed in ~50 ms) — and every strategy reads from the gateway only, never from ad-hoc sources; broker data runs in parallel for reconciliation and pre-order price checks. The demo's market-data step is the simplified version of this gateway.
 - **A single order gateway**: strategies can only *propose* orders; exactly one module in the system can actually send an order to the broker. Before anything is sent, an order must pass a chain of hard checks — funds, duplicates/conflicts, contract validity, data freshness — and any failure blocks the order on the spot and leaves a record. Double orders and rogue orders are excluded by structure, not by care.
 - **Stale data means no trading**: if market data has not updated within the set window, the system refuses to decide on old data. Missing a trade beats betting on a stale price.
