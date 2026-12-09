@@ -356,10 +356,11 @@ def _ab_visuals(rq):
     lo -= span * 0.08; hi += span * 0.08; span = hi - lo
     def X(i): return PL + (W - PL - PR) * i / (len(qs) - 1)
     def Y(v): return PT + (H - PT - PB) * (hi - v) / span
+    label_step = 6 if len(qs) > 20 else 2
     out = [f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="AB累计曲线">']
     out.append(f'<line x1="{PL}" y1="{Y(0):.1f}" x2="{W - PR + 8}" y2="{Y(0):.1f}" stroke="#C9C2AC"/>')
     for i, q in enumerate(qs):
-        if i % 2 == 0:
+        if i % label_step == 0:
             out.append(f'<text x="{X(i):.0f}" y="{H - 8}" font-size="10.5" fill="#6E6858" text-anchor="middle">{q}</text>')
     for pts, color, label in ((pa, "#8A8474", "没 AI"), (pb, COLOR_EVOLVED, "有 AI")):
         path = " ".join(f"{'M' if i == 0 else 'L'}{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(pts))
@@ -378,7 +379,8 @@ def _ab_visuals(rq):
         y = mid - h if d >= 0 else mid
         color = "#38714A" if d >= 0 else "#B03A2E"
         out.append(f'<rect x="{P2 + i * bw + 2:.1f}" y="{y:.1f}" width="{bw - 4:.1f}" height="{h:.1f}" fill="{color}"/>')
-        out.append(f'<text x="{P2 + i * bw + bw / 2:.1f}" y="{H2 - 6}" font-size="9.5" fill="#6E6858" text-anchor="middle">{qs[i][2:]}</text>')
+        if i % label_step == 0:
+            out.append(f'<text x="{P2 + i * bw + bw / 2:.1f}" y="{H2 - 6}" font-size="9.5" fill="#6E6858" text-anchor="middle">{qs[i][2:]}</text>')
     out.append(f'<text x="{P2 - 6}" y="{mid + 3:.0f}" font-size="10.5" fill="#6E6858" text-anchor="end">0</text>')
     out.append("</svg>")
     return "".join(out)
