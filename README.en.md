@@ -8,10 +8,6 @@ Scope: this demo covers the options side only. My system also trades stocks (sec
 
 Languages: [简体中文](README.md) · [繁體中文](README.zh-Hant.md)
 
-What the verification report looks like (or [read the full report online](https://licai666.github.io/paper-desk/report.html) — no download needed):
-
-![Verification Report Screenshot](report-preview.png)
-
 ## Run It in One Command
 
 Requirements: Python 3.11 or newer. Nothing to install, no network access, no accounts or API keys.
@@ -41,6 +37,10 @@ One comparison runs through the whole report: **no AI vs. with AI** — same sta
 - With AI (same start, plus the AI strategy and the AI coach's rolling quarterly evolution): **+$64,917 (+64.9%)** — $16,381 more.
 - Where the extra came from: the AI strategy ran $25,000 and made +$28,308, the best-performing slice of capital in the system. The coach's evolution added +$2,269 on the same capital for the rule strategies (5 of 45 proposals adopted, all in the first five quarters), mostly by losing less in down quarters — about $5,700 less lost across 2022Q4, 2023Q1 and 2023Q3 combined. Evolution is not oversold here: in the last three years not a single proposal passed validation, and the ledger says so.
 - A separate comparison (hand-tuned rules): diagnosing the rulebook piece by piece and rebuilding it (Delta-based strike selection, a trailing take-profit, a drawdown brake) lifted the four-year result from +$4,815 to +$24,425 on a year-by-year basis — a different route from AI evolution, documented in the report's appendix.
+
+What the verification report looks like (or [read the full report online](https://licai666.github.io/paper-desk/report.html) — no download needed):
+
+![Verification Report Screenshot](report-preview.png)
 
 ## Design Decisions
 
