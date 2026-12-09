@@ -42,6 +42,19 @@ What the verification report looks like (or [read the full report online](https:
 
 ![Verification Report Screenshot](report-preview.png)
 
+## What Makes the Original System Serious (the demo runs on the same rules)
+
+The demo is a teaching simplification, but the rules it runs on come from a complete system that runs unattended on my machine. Its real weight is in the points below — each one has a corresponding simplified implementation in this demo:
+
+- **A single order gateway**: strategies can only *propose* orders; exactly one module in the system can actually send an order to the broker. Before anything is sent, an order must pass a chain of hard checks — funds, duplicates/conflicts, contract validity, data freshness — and any failure blocks the order on the spot and leaves a record. Double orders and rogue orders are excluded by structure, not by care.
+- **Stale data means no trading**: if market data has not updated within the set window, the system refuses to decide on old data. Missing a trade beats betting on a stale price.
+- **The ledger trusts broker evidence only**: every fill is booked from the broker's own confirmation. A separate read-only reconciliation compares the ledger against broker records item by item; a mismatch raises an alarm and is never "fixed" automatically. The whole ledger can be rebuilt by replaying fill cash flows from scratch.
+- **AI rule changes must pass shadow validation first**: every improvement the AI coach proposes is re-run over the full history — the total must improve, no quarter may get worse, and trade count may not collapse — before it is written back. This rule exists to block fake progress such as "trade less, lose less"; the demo report's 5 adoptions out of 45 proposals is its real output.
+- **It runs itself**: the original follows the US market session automatically — signals, decisions, orders, bookkeeping, review — with no one watching a screen and clicking. The demo compresses that daily routine into one re-runnable command.
+- **Strategies have a lifecycle**: new strategies go straight into the paper account and are judged on real fills; persistent laggards are retired. Evolution means retirement as well as tuning.
+
+The original connects to a broker paper account and contains the live strategies and parameters, so — as is standard in this industry — its source is not public. To see how it operates, the demo's process and report are enough: the rules are the same set.
+
 ## Design Decisions
 
 **Why buy options only, never sell them?**
