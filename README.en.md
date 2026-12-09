@@ -8,7 +8,7 @@ Scope: this demo covers the options side only. My system also trades stocks (sec
 
 Languages: [简体中文](README.md) · [繁體中文](README.zh-Hant.md)
 
-What the verification report looks like (generate the full report locally with `python -m paper_desk`):
+What the verification report looks like (or [read the full report online](https://licai666.github.io/paper-desk/report.html) — no download needed):
 
 ![Verification Report Screenshot](report-preview.png)
 
@@ -33,7 +33,7 @@ It takes about 10 seconds and writes `report.html` next to the code. There is no
 5. **Review and evolution**: at each quarter-end, the AI acts as coach — it reads the scorecards and proposes improvements. Every proposal is first shadow-validated by re-running all historical quarters (the total must improve, no single quarter may get worse, and the trade count must not collapse). Anything that makes results worse is vetoed; only what passes is written back into the rules — and the vetoed proposals are documented in the report too.
 6. **The comparison**: a no-AI version (the original rules, frozen) and a with-AI version (AI strategy + quarter-by-quarter evolution) run side by side over the same four years. Any gap can only come from the AI, and the report attributes it — how much the AI strategy earned, and how much the evolution earned.
 
-## Headline Results (all figures produced by the program; full detail in `report.html`)
+## Headline Results (all figures produced by the program; full detail in [the report](https://licai666.github.io/paper-desk/report.html))
 
 One comparison runs through the whole report: **no AI vs. with AI** — same starting rules, same money ($100,000 per quarter; the no-AI version splits it across three strategies, the with-AI version across four), same four years of market data (2022–2025, each quarter starting fresh).
 
